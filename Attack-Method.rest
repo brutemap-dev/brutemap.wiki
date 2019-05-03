@@ -1,0 +1,81 @@
+Attack method
+=============
+
+On the brutemap tool, there are several attack methods that make it easy for you to *check accounts* or test forms.
+
+
+Twin
+----
+
+The Twin Method is a method that tests passwords based on the current username index. And the purpose of this method is to simplify *checking accounts*
+
+For example, i have 2 usernames:
+
++-----------+
+| Usernames |
++===========+
+| admin     |
++-----------+
+| root      |
++-----------+
+
+And, 1 password:
+
++-----------+
+| Passwords |
++===========+
+| default   |
++-----------+
+
+And it will come out, like this:
+
+::
+
+   => admin : default
+
+The ``root`` username will not be tested, because it has no partner *password*.
+
+Use the option ``--twin`` to activate this method
+
+
+SQL Injection Bypass Authentication
+-----------------------------------
+
+This method will test the page form with SQL injection payloads, for more information see `here <http://www.securityidiots.com/Web-Pentest/SQL-Injection/bypass-login-using-sql-injection.html>`_
+
+Use the option (``-sB`` or ``--sqli-bypass``) to activate this method
+
+
+SQL Injection Payloads
+----------------------
+
+This method is the same as the `SQL Injection Bypass Authentication`_ method, but it will insert SQL injection payloads into the username.
+
+For example, i have 2 usernames:
+
++-----------+
+| Usernames |
++===========+
+| admin     |
++-----------+
+| root      |
++-----------+
+
+And, 2 payloads:
+
++--------------+
+| Payloads     |
++==============+
+| ') or true-- |
++--------------+
+| ')) or 1--   |
++--------------+
+
+And it will come out, like this:
+
+::
+
+   => admin') or true-- : ...
+   => admin')) or 1--   : ...
+
+Use the option (``-sP`` or ``--sqli-payloads``) to activate this method
